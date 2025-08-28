@@ -62,9 +62,11 @@ public struct CardQueueFeature<Card: CardDisplayable & Equatable> {
             case .popCard:
                 state.selectedIndex += 1
                 state.translation = .zero
-                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                guard let topCard = state.queuedCards.elements.first else { return .none }
-                return .send(.card(.element(id: topCard.id, action: .startTimer)))
+                guard let topCardId = state.queuedCards.elements.first?.id else { return .none }
+                return .run { [topCardId] send in
+                    await UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                    await send(.card(.element(id: topCardId, action: .startTimer)))
+                }
             case .card(.element(id: let id, action: let cardAction)):
                 if cardAction == .timerFinished && id == state.selectedCard?.id {
                     return .send(.cardTapped)

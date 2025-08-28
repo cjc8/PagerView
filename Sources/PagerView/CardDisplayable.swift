@@ -7,7 +7,7 @@
 
 import Foundation
 
-public protocol CardDisplayable {
+public protocol CardDisplayable: Equatable, Sendable {
     var text: String { get }
     var timeLimit: Int? { get }
 }

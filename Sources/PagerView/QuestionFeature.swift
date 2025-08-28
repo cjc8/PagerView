@@ -10,7 +10,7 @@ import ComposableArchitecture
 import Perception
 
 @Reducer
-public struct QuestionFeature<Card: CardDisplayable & Equatable> {
+public struct QuestionFeature<Card: CardDisplayable & Equatable> : Sendable {
     @Dependency(\.continuousClock)
     var clock
     
@@ -35,7 +35,7 @@ public struct QuestionFeature<Card: CardDisplayable & Equatable> {
         case onDisappear
     }
     
-    public enum CancelID: Hashable {
+    public enum CancelID: Hashable, Sendable {
         case cancel
     }
     
